@@ -1,0 +1,427 @@
+/* ==========================================================================
+   landing.css  -  Debt Management System landing page
+   Sections:
+     1. Variables (colors, fonts, spacing)
+     2. Base / reset
+     3. Layout helpers
+     4. Buttons
+     5. Navigation bar
+     6. Hero
+     7. Features
+     8. About
+     9. Footer
+    10. Responsive (tablet, mobile)
+    11. Reduced motion
+   ========================================================================== */
+
+
+/* 1. VARIABLES ------------------------------------------------------------ */
+:root {
+    /* Backgrounds */
+    --color-bg: #111315;            /* page background */
+    --color-bg-alt: #191C1F;        /* alternate sections, nav, footer */
+    --color-surface: #202428;       /* hover states, raised elements */
+
+    /* Lines */
+    --color-border: #30363D;
+
+    /* Text */
+    --color-text: #F1F3F5;
+    --color-text-muted: #A1A8B0;
+
+    /* Accent: one muted blue, used for links, rules and buttons */
+    --color-accent: #4E7EC2;
+    --color-accent-strong: #3F6DB3; /* button fill (better contrast with white text) */
+
+    /* Typography */
+    --font-main: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    /* Spacing and sizing */
+    --container-width: 1040px;
+    --section-space: 96px;
+    --radius: 6px;
+
+    color-scheme: dark;
+}
+
+
+/* 2. BASE / RESET --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;       /* keeps anchored sections below the sticky nav */
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+
+/* 3. LAYOUT HELPERS ------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-heading {
+    max-width: 560px;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    color: var(--color-text-muted);
+}
+
+
+/* 4. BUTTONS -------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-accent-strong);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent);
+}
+
+.btn-secondary {
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-text-muted);
+}
+
+.btn-small {
+    height: 36px;
+    padding: 0 18px;
+    font-size: 14px;
+}
+
+
+/* 5. NAVIGATION BAR ------------------------------------------------------- */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Small square mark in front of the app name (pure CSS, no image needed) */
+/*.nav-brand::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background-color: var(--color-accent);
+}*/
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-link {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-text);
+}
+
+
+/* 6. HERO ----------------------------------------------------------------- */
+.hero {
+    padding: 112px 0 var(--section-space);
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-title {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+}
+
+.hero-text {
+    max-width: 540px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin-bottom: 36px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* 7. FEATURES ------------------------------------------------------------- */
+/* Ledger-style list: rows separated by thin rules instead of separate cards. */
+.features {
+    padding: var(--section-space) 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.feature-list {
+    border-top: 1px solid var(--color-border);
+}
+
+.feature-item {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.feature-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.feature-text {
+    color: var(--color-text-muted);
+}
+
+
+/* 8. ABOUT ---------------------------------------------------------------- */
+.about {
+    padding: var(--section-space) 0;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;      /* same columns as the feature list */
+    gap: 24px;
+}
+
+.about-text {
+    color: var(--color-text-muted);
+    max-width: 600px;
+}
+
+.about-text + .about-text {
+    margin-top: 16px;
+}
+
+
+/* 9. FOOTER --------------------------------------------------------------- */
+.site-footer {
+    padding: 32px 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.footer-brand {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-link {
+    transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+    color: var(--color-text);
+}
+
+
+/* 10. RESPONSIVE ---------------------------------------------------------- */
+
+/* Tablet */
+@media (max-width: 800px) {
+    :root {
+        --section-space: 72px;
+    }
+
+    .hero {
+        padding-top: 80px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .feature-item,
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    :root {
+        --section-space: 56px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* Brand on the first row, links and button on the second */
+    .nav-container {
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .hero {
+        padding-top: 56px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* 11. REDUCED MOTION ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .nav-link,
+    .footer-link {
+        transition: none;
+    }
+}
